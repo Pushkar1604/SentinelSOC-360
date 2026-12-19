@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+import DashboardShell from "@/components/DashboardShell";
+
 export const metadata: Metadata = {
   title: "SentinelSOC 360",
-  description: "Real-time Security Operations Centre Platform",
+  description: "Enterprise Security Operations Centre",
 };
 
 export default function RootLayout({
@@ -13,7 +15,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <DashboardShell>
+          {children}
+        </DashboardShell>
+      </body>
     </html>
   );
 }

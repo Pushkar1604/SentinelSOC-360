@@ -8,12 +8,21 @@ from pydantic import (
     IPvAnyAddress
 )
 
+
 Severity = Literal[
     "CRITICAL",
     "HIGH",
     "MEDIUM",
     "LOW",
     "INFO"
+]
+
+
+EventStatus = Literal[
+    "OPEN",
+    "INVESTIGATING",
+    "RESOLVED",
+    "FALSE_POSITIVE"
 ]
 
 
@@ -54,8 +63,21 @@ class SecurityEventResponse(BaseModel):
     severity: Severity
     source: str
     message: str
-    status: str
+    status: EventStatus
     timestamp: datetime
+
+    analyst_notes: str | None = None
+    updated_at: datetime | None = None
+
+
+class SecurityEventUpdate(BaseModel):
+
+    status: EventStatus
+
+    analyst_notes: str | None = Field(
+        default=None,
+        max_length=10000
+    )
 
 
 class DashboardStats(BaseModel):
@@ -67,3 +89,6 @@ class DashboardStats(BaseModel):
     low: int
     info: int
     open_events: int
+    investigating: int
+    resolved: int
+    false_positive: int

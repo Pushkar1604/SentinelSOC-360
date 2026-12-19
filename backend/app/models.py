@@ -59,10 +59,20 @@ class SecurityEvent(Base):
         nullable=False
     )
 
+    analyst_notes: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True
+    )
+
     timestamp: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),
         nullable=False
+    )
+
+    updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True
     )
 
     __table_args__ = (
